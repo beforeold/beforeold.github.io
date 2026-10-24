@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Claude Styled：从排版不适到开源工具</title>
+  <meta name="description" content="Claude Styled 从一次排版调整，发展为可重启、可验证、可审计并已开源的 Claude Desktop 本地主题。">
+  <link rel="canonical" href="https://beforeold.github.io/claude-styled/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Claude Styled：把每天使用的 AI 工具调成自己喜欢的样子">
+  <meta property="og:description" content="从一次排版不适，到可重启、可验证、可审计，也可以公开分享的 Claude Desktop 本地主题。">
+  <meta property="og:url" content="https://beforeold.github.io/claude-styled/">
+  <style>
+    :root {
+      --paper: #f4f1e9;
+      --paper-2: #ebe6dc;
+      --ink: #171715;
+      --muted: #6f6b62;
+      --line: #d2ccc0;
+      --panel: #fffdf8;
+      --code: #242320;
+      --accent: #d86d3b;
+      --accent-soft: #f4d5c4;
+      --night: #080808;
+      --night-2: #151514;
+      --white: #f5f4ef;
+      --radius: 24px;
+      --measure: 760px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 86% 8%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 28rem),
+        var(--paper);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", sans-serif;
+      font-size: 17px;
+      line-height: 1.72;
+      text-rendering: optimizeLegibility;
+    }
+
+    a { color: inherit; text-underline-offset: .2em; }
+    img, svg { max-width: 100%; }
+    code {
+      padding: .12em .36em;
+      color: var(--ink);
+      background: color-mix(in srgb, var(--ink) 8%, transparent);
+      border-radius: .35em;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: .9em;
+    }
+    pre {
+      margin: 1.25rem 0 0;
+      padding: 1.15rem 1.25rem;
+      overflow-x: auto;
+      color: #f2f0e8;
+      background: var(--code);
+      border-radius: 16px;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+    pre code { padding: 0; color: inherit; background: none; }
+
+    .page { width: min(1120px, calc(100% - 36px)); margin: 0 auto; }
+    .masthead {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 0;
+      color: var(--muted);
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .masthead strong { color: var(--ink); letter-spacing: .02em; }
+    .masthead a { text-decoration: none; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 180px;
+      gap: 64px;
+      align-items: end;
+      padding: clamp(72px, 12vw, 150px) 0 72px;
+    }
+    .kicker {
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 22px;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 760;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .kicker::before { content: ""; width: 36px; height: 2px; background: currentColor; }
+    h1 {
+      max-width: 850px;
+      margin: 0;
+      font-size: clamp(46px, 8vw, 92px);
+      line-height: .98;
+      letter-spacing: -.065em;
+      font-weight: 780;
+    }
+    .hero .lead {
+      max-width: 720px;
+      margin: 30px 0 0;
+      color: var(--muted);
+      font-size: clamp(19px, 2vw, 24px);
+      line-height: 1.55;
+    }
+    .mark {
+      width: 180px;
+      height: 180px;
+      filter: drop-shadow(0 24px 38px rgba(0,0,0,.18));
+    }
+    .notice {
+      max-width: var(--measure);
+      margin: 0 0 90px;
+      padding: 18px 22px;
+      color: var(--muted);
+      background: color-mix(in srgb, var(--panel) 82%, transparent);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 12px 12px 0;
+      font-size: 14px;
+    }
+
+    section { padding: 84px 0; border-top: 1px solid var(--line); }
+    .section-grid { display: grid; grid-template-columns: 180px 1fr; gap: 64px; }
+    .section-no {
+      color: var(--accent);
+      font: 760 13px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    .section-body { max-width: 860px; }
+    h2 {
+      margin: -.2em 0 26px;
+      font-size: clamp(30px, 4vw, 52px);
+      line-height: 1.08;
+      letter-spacing: -.045em;
+    }
+    h3 { margin: 36px 0 12px; font-size: 22px; line-height: 1.3; }
+    p { margin: 0 0 1.1em; }
+    ul, ol { padding-left: 1.25em; }
+    li { margin: .35em 0; }
+    blockquote {
+      margin: 34px 0;
+      padding: 0 0 0 24px;
+      border-left: 5px solid var(--accent);
+      font-size: clamp(22px, 3vw, 32px);
+      line-height: 1.45;
+      font-weight: 650;
+      letter-spacing: -.02em;
+    }
+    .muted { color: var(--muted); }
+
+    .comparison {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 36px 0 18px;
+      padding: 16px;
+      background: #111110;
+      border-radius: var(--radius);
+      box-shadow: 0 26px 64px rgba(0,0,0,.22);
+    }
+    .mock {
+      min-height: 390px;
+      overflow: hidden;
+      background: #20201f;
+      border: 1px solid #363634;
+      border-radius: 16px;
+    }
+    .mock.styled { background: #000; border-color: #59321f; }
+    .windowbar { display: flex; gap: 7px; padding: 13px 14px; border-bottom: 1px solid #333; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #666; }
+    .dot:first-child { background: #ff6058; }
+    .dot:nth-child(2) { background: #ffbd2e; }
+    .dot:nth-child(3) { background: #29c940; }
+    .mock-grid { display: grid; grid-template-columns: 88px 1fr; min-height: 345px; }
+    .sidebar { padding: 18px 12px; background: #171716; border-right: 1px solid #30302f; }
+    .styled .sidebar { background: #0e0e0e; border-color: #202020; }
+    .mini-line { height: 6px; margin: 0 0 12px; background: #5b5b58; border-radius: 9px; opacity: .66; }
+    .mini-line.short { width: 62%; }
+    .message { padding: 38px 28px; color: #d8d7d2; }
+    .message p { margin: 0 0 10px; font-size: 12px; line-height: 20px; }
+    .styled .message { max-width: 320px; margin: 0 auto; color: #efeee9; padding-top: 44px; }
+    .styled .message p { margin-bottom: 16px; font-size: 16px; line-height: 26px; }
+    .mock-label {
+      display: inline-block;
+      margin-top: 26px;
+      padding: 5px 9px;
+      color: #aaa9a4;
+      background: #2d2d2b;
+      border-radius: 999px;
+      font-size: 11px;
+    }
+    .styled .mock-label { color: #fff; background: var(--accent); }
+    figcaption { margin-top: 13px; color: var(--muted); font-size: 13px; }
+
+    .timeline { margin: 38px 0 0; counter-reset: stage; }
+    .stage {
+      position: relative;
+      display: grid;
+      grid-template-columns: 54px 1fr;
+      gap: 20px;
+      padding: 0 0 34px;
+      counter-increment: stage;
+    }
+    .stage::before {
+      content: counter(stage, decimal-leading-zero);
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      color: #fff;
+      background: var(--accent);
+      border-radius: 50%;
+      font: 700 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .stage:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      top: 42px;
+      bottom: 0;
+      left: 20px;
+      width: 1px;
+      background: var(--line);
+    }
+    .stage h3 { margin: 5px 0 4px; font-size: 19px; }
+    .stage p { margin: 0; color: var(--muted); }
+
+    table { width: 100%; margin: 34px 0; border-collapse: collapse; font-size: 15px; }
+    th, td { padding: 14px 12px; text-align: left; border-bottom: 1px solid var(--line); }
+    th { color: var(--muted); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+    td:last-child { font-weight: 720; }
+
+    .weather {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 330px;
+      margin: 36px 0 18px;
+      overflow: hidden;
+      color: var(--white);
+      background: #030404;
+      border-radius: var(--radius);
+    }
+    .weather-half { position: relative; padding: 32px; overflow: hidden; }
+    .weather-half:first-child { background: linear-gradient(#071018, #000); border-right: 1px solid #333b41; }
+    .weather-half:last-child { background: linear-gradient(#111722, #020304); }
+    .weather h3 { position: relative; z-index: 2; margin: 0; font-size: 26px; }
+    .weather p { position: relative; z-index: 2; max-width: 240px; color: #aeb4b8; font-size: 14px; }
+    .rain, .snow { position: absolute; inset: 0; opacity: .55; }
+    .rain { background: repeating-linear-gradient(102deg, transparent 0 28px, #9dcae6 29px 30px, transparent 31px 60px); transform: translateY(-18%) scaleY(.45); }
+    .snow { background-image: radial-gradient(circle, #eef7ff 0 3px, transparent 4px); background-size: 62px 70px; background-position: 9px 8px; }
+    .composer { position: absolute; z-index: 2; right: 28px; bottom: 26px; left: 28px; height: 48px; border: 1px solid #394047; border-radius: 13px; background: rgba(22,24,26,.88); }
+
+    .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 32px 0; }
+    .flow-item { position: relative; padding: 20px 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; }
+    .flow-item:not(:last-child)::after { content: "→"; position: absolute; z-index: 2; right: -18px; top: 50%; color: var(--accent); font-weight: 800; }
+    .flow-item b { display: block; margin-bottom: 6px; font-size: 15px; }
+    .flow-item span { color: var(--muted); font-size: 13px; line-height: 1.45; }
+
+    .open-source {
+      display: grid;
+      grid-template-columns: 1fr 260px;
+      gap: 54px;
+      align-items: center;
+      margin-top: 36px;
+      padding: clamp(28px, 5vw, 52px);
+      color: var(--white);
+      background: var(--night);
+      border-radius: var(--radius);
+      box-shadow: 0 28px 70px rgba(0,0,0,.25);
+    }
+    .open-source h3 { margin-top: 0; font-size: 31px; }
+    .open-source p, .open-source li { color: #b9b8b3; }
+    .repo-link { display: inline-block; margin-top: 8px; color: #ff9a68; font-weight: 720; overflow-wrap: anywhere; }
+    .qr { padding: 14px; background: #fff; border-radius: 18px; }
+    .qr img { display: block; width: 100%; height: auto; }
+    .qr-label { margin-top: 10px; color: #9d9b95; text-align: center; font-size: 12px; }
+
+    .risk { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 34px; }
+    .risk > div { padding-top: 18px; border-top: 3px solid var(--accent); }
+    .risk h3 { margin: 0 0 8px; font-size: 18px; }
+    .risk p { color: var(--muted); font-size: 15px; }
+
+    .demo-list { list-style: none; padding: 0; counter-reset: demo; }
+    .demo-list li { counter-increment: demo; display: grid; grid-template-columns: 48px 1fr; gap: 14px; padding: 17px 0; border-bottom: 1px solid var(--line); }
+    .demo-list li::before { content: counter(demo, decimal-leading-zero); color: var(--accent); font: 700 13px/1.8 ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .demo-list strong { display: block; }
+    .demo-list span { color: var(--muted); font-size: 14px; }
+
+    footer { padding: 80px 0 64px; color: var(--muted); border-top: 1px solid var(--line); }
+    footer strong { display: block; max-width: 850px; color: var(--ink); font-size: clamp(28px, 4vw, 48px); line-height: 1.2; letter-spacing: -.035em; }
+    footer p { max-width: 760px; margin-top: 24px; }
+
+    @media (max-width: 820px) {
+      .hero { grid-template-columns: 1fr; gap: 34px; }
+      .mark { order: -1; width: 110px; height: 110px; }
+      .section-grid { grid-template-columns: 1fr; gap: 22px; }
+      .comparison, .weather, .open-source, .risk { grid-template-columns: 1fr; }
+      .flow { grid-template-columns: 1fr 1fr; }
+      .flow-item::after { display: none; }
+      .qr { width: min(260px, 100%); }
+    }
+    @media (max-width: 520px) {
+      body { font-size: 16px; }
+      .page { width: min(100% - 24px, 1120px); }
+      .masthead span:last-child { display: none; }
+      .hero { padding-top: 48px; }
+      section { padding: 62px 0; }
+      .comparison, .flow { grid-template-columns: 1fr; }
+      .mock { min-height: 340px; }
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #090909;
+        --paper-2: #111110;
+        --ink: #f2f0e9;
+        --muted: #aaa79f;
+        --line: #302f2b;
+        --panel: #151514;
+        --accent-soft: #4b2a1d;
+      }
+      body { background: radial-gradient(circle at 86% 8%, rgba(216,109,59,.12), transparent 28rem), var(--paper); }
+      .notice { background: #121211; }
+      code { background: #252420; }
+      .open-source { border: 1px solid #2f2e2b; }
+    }
+    @media print {
+      :root { --paper: #fff; --ink: #111; --muted: #555; --line: #ccc; --panel: #fff; }
+      body { background: #fff; font-size: 11pt; }
+      .page { width: 100%; }
+      .hero { padding: 40px 0; }
+      section { padding: 36px 0; break-inside: avoid; }
+      .comparison, .weather, .open-source { break-inside: avoid; box-shadow: none; }
+      a { text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="masthead">
+      <strong><a href="/">beforeold blog · Claude Styled</a></strong>
+      <span>2026-10-24 · 公开版 1.2.0</span>
+    </header>
+
+    <main>
+      <div class="hero">
+        <div>
+          <div class="kicker">本地视觉改造 · 已开源</div>
+          <h1>把每天使用的 AI 工具，调成自己喜欢的样子。</h1>
+          <p class="lead">从一次“文字看着不太舒服”，到可重启、可验证、可审计，也可以公开分享的 Claude Desktop 本地主题。</p>
+        </div>
+        <svg class="mark" viewBox="0 0 1024 1024" role="img" aria-label="Claude Styled 原创项目图标">
+          <defs>
+            <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c1c1b"/><stop offset="1" stop-color="#050505"/></linearGradient>
+            <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9a60"/><stop offset="1" stop-color="#c85d32"/></linearGradient>
+          </defs>
+          <rect x="32" y="32" width="960" height="960" rx="224" fill="url(#panel)"/>
+          <rect x="33" y="33" width="958" height="958" rx="223" fill="none" stroke="#373735" stroke-width="2"/>
+          <path d="M277 328h278M277 436h404M277 544h302M277 652h368" fill="none" stroke="#f5f4ef" stroke-width="54" stroke-linecap="round"/>
+          <path d="M674 271c-99 55-147 138-142 250 5 119 83 177 211 173" fill="none" stroke="url(#accent)" stroke-width="46" stroke-linecap="round"/>
+          <circle cx="752" cy="696" r="32" fill="#f58a51"/>
+        </svg>
+      </div>
+
+      <div class="notice">
+        <strong>隐私与归属：</strong>本文不包含个人身份、私有项目或仓库、真实会话内容及凭证；公开仓库信息除外。界面均为脱敏重建。Claude Styled 不是 Anthropic 官方项目，Claude 与 ChatGPT 均为各自权利人的商标。
+      </div>
+
+      <section id="origin">
+        <div class="section-grid">
+          <div class="section-no">01 / 起点</div>
+          <div class="section-body">
+            <h2>它开始于一个很具体的问题</h2>
+            <p>在讨论 Codex 皮肤插件时，我们了解到桌面应用中的网页界面可以借助 CDP，也就是 Chrome DevTools Protocol，进行检查和临时调整。于是自然产生了一个问题：</p>
+            <blockquote>能不能把 Claude Desktop 的文字排版改得更像 ChatGPT，更适合长时间阅读？</blockquote>
+            <p class="muted">目标很克制：放大正文、舒展行距、收窄长文本、统一深色背景，并让变化在重启后仍然存在。</p>
+
+            <figure>
+              <div class="comparison" aria-label="默认排版和 Claude Styled 的脱敏重建对比">
+                <div class="mock">
+                  <div class="windowbar"><i class="dot"></i><i class="dot"></i><i class="dot"></i></div>
+                  <div class="mock-grid">
+                    <aside class="sidebar"><div class="mini-line"></div><div class="mini-line short"></div><div class="mini-line"></div><div class="mini-line short"></div></aside>
+                    <div class="message">
+                      <p>长时间阅读时，文字的大小、行距和内容宽度会直接影响注意力。</p>
+                      <p>当时版本的默认正文比较紧凑，内容区域也更宽。</p>
+                      <span class="mock-label">默认排版</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="mock styled">
+                  <div class="windowbar"><i class="dot"></i><i class="dot"></i><i class="dot"></i></div>
+                  <div class="mock-grid">
+                    <aside class="sidebar"><div class="mini-line"></div><div class="mini-line short"></div><div class="mini-line"></div><div class="mini-line short"></div></aside>
+                    <div class="message">
+                      <p>长时间阅读时，文字的大小、行距和内容宽度会直接影响注意力。</p>
+                      <p>Styled 将正文收窄，并留出更舒展的行距。</p>
+                      <span class="mock-label">Claude Styled</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <figcaption>基于真实界面结构制作的脱敏重建，不包含真实账号、项目或会话。</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="process">
+        <div class="section-grid">
+          <div class="section-no">02 / 转折</div>
+          <div class="section-body">
+            <h2>一次误判，重新定义了“完成”</h2>
+            <p>第一次临时注入很快成功，但重启后样式消失。早期启动器虽然带着扩展参数启动，截图复核却显示界面没有真正变化。</p>
+            <div class="timeline">
+              <div class="stage"><div><h3>临时成功</h3><p>字号、行距和背景首次变成预期效果。</p></div></div>
+              <div class="stage"><div><h3>重启失效</h3><p>关闭并重新打开后，一切恢复原样。</p></div></div>
+              <div class="stage"><div><h3>参数不等于结果</h3><p>进程参数存在，但扩展实际上没有加载。</p></div></div>
+              <div class="stage"><div><h3>建立硬验收</h3><p>冷启动、计算样式、截图与端口状态一起确认最终结果。</p></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="result">
+        <div class="section-grid">
+          <div class="section-no">03 / 结果</div>
+          <div class="section-body">
+            <h2>阅读体验先变好，再加入自己的氛围</h2>
+            <table>
+              <thead><tr><th>项目</th><th>当时版本的默认界面</th><th>Claude Styled 1.2.0</th></tr></thead>
+              <tbody>
+                <tr><td>正文字号</td><td>14 px</td><td>16 px</td></tr>
+                <tr><td>行高</td><td>20 px</td><td>约 26 px</td></tr>
+                <tr><td>消息区域</td><td>较宽</td><td>最大 640 px</td></tr>
+                <tr><td>深色内容背景</td><td>rgb(13, 13, 13)</td><td>纯黑 #000</td></tr>
+              </tbody>
+            </table>
+            <p>当前版本还调整了标题、列表、引用与行内代码，并隐藏仓库与 Pull Request 控件。</p>
+
+            <div class="weather" aria-label="雨天和雪天氛围的脱敏示意">
+              <div class="weather-half"><div class="rain"></div><h3>雨天</h3><p>全屏低对比雨滴，页面底部逐渐淡出。</p><div class="composer"></div></div>
+              <div class="weather-half"><div class="snow"></div><h3>雪天</h3><p>缓慢漂落的雪粒，不接收鼠标事件。</p><div class="composer"></div></div>
+            </div>
+            <p class="muted">每次载入随机呈现雨天或雪天。它不是实时天气功能，也不请求天气服务；系统启用“减少动态效果”时，氛围层自动隐藏。</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="how">
+        <div class="section-grid">
+          <div class="section-no">04 / 方式</div>
+          <div class="section-body">
+            <h2>官方应用仍是官方应用</h2>
+            <div class="flow" aria-label="Claude Styled 的简化工作方式">
+              <div class="flow-item"><b>打开启动器</b><span>从 Claude Styled.app 进入</span></div>
+              <div class="flow-item"><b>准备视觉文件</b><span>排版、背景和轻量动效</span></div>
+              <div class="flow-item"><b>启动官方 Claude</b><span>不替换应用包体</span></div>
+              <div class="flow-item"><b>显示 Styled 界面</b><span>重启后仍可恢复</span></div>
+            </div>
+            <p>启动器不会修改 <code>/Applications/Claude.app</code> 包体，但会在当前用户的 Claude 应用数据目录放置三个本地扩展文件。若直接打开原版 Claude，则不会加载这些样式。</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="open-source">
+        <div class="section-grid">
+          <div class="section-no">05 / 开源</div>
+          <div class="section-body">
+            <h2>现在，任何人都可以检查它</h2>
+            <p>Claude Styled 1.2.0 已使用 MIT 许可证公开。首版只分发源码，不直接发布这台电脑生成的临时签名 <code>.app</code>；使用者在本机完成构建。</p>
+            <div class="open-source">
+              <div>
+                <h3>扫码查看公开项目</h3>
+                <ul>
+                  <li>移除个人路径、个人 Bundle ID 和运行状态</li>
+                  <li>使用原创项目图标</li>
+                  <li>包含安装、完整卸载和验证脚本</li>
+                  <li>GitHub CI 已通过</li>
+                </ul>
+                <a class="repo-link" href="https://github.com/beforeold/claude-styled">github.com/beforeold/claude-styled</a>
+              </div>
+              <div>
+                <div class="qr"><img alt="Claude Styled 公开仓库二维码" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAr4AAAK+CAYAAABEhx11AAAAAXNSR0IArs4c6QAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAACvqADAAQAAAABAAACvgAAAABFnbkzAAAwsklEQVR4Ae3Y0Y7jOq4F0KuL/P8ve3p6HgapzBEqCSVT5DpPJ+XYItd2AxsZ15///s9/BAgQIECAAAECBIoL/H/x/axHgAABAgQIECBA4K+A4utFIECAAAECBAgQaCGg+LaI2ZIECBAgQIAAAQKKr3eAAAECBAgQIECghYDi2yJmSxIgQIAAAQIECCi+3gECBAgQIECAAIEWAopvi5gtSYAAAQIECBAgoPh6BwgQIECAAAECBFoIKL4tYrYkAQIECBAgQICA4usdIECAAAECBAgQaCGg+LaI2ZIECBAgQIAAAQKKr3eAAAECBAgQIECghYDi2yJmSxIgQIAAAQIECCi+3gECBAgQIECAAIEWAopvi5gtSYAAAQIECBAgoPh6BwgQIECAAAECBFoIKL4tYrYkAQIECBAgQICA4usdIECAAAECBAgQaCGg+LaI2ZIECBAgQIAAAQKKr3eAAAECBAgQIECghYDi2yJmSxIgQIAAAQIECCi+3gECBAgQIECAAIEWAopvi5gtSYAAAQIECBAgoPh6BwgQIECAAAECBFoIKL4tYrYkAQIECBAgQICA4usdIECAAAECBAgQaCGg+LaI2ZIECBAgQIAAAQKKr3eAAAECBAgQIECghYDi2yJmSxIgQIAAAQIECCi+3gECBAgQIECAAIEWAopvi5gtSYAAAQIECBAgoPh6BwgQIECAAAECBFoIKL4tYrYkAQIECBAgQICA4usdIECAAAECBAgQaCGg+LaI2ZIECBAgQIAAAQKKr3eAAAECBAgQIECghYDi2yJmSxIgQIAAAQIECCi+3gECBAgQIECAAIEWAopvi5gtSYAAAQIECBAgoPh6BwgQIECAAAECBFoIKL4tYrYkAQIECBAgQICA4usdIECAAAECBAgQaCGg+LaI2ZIECBAgQIAAAQKKr3eAAAECBAgQIECghYDi2yJmSxIgQIAAAQIECCi+3gECBAgQIECAAIEWAopvi5gtSYAAAQIECBAgoPh6BwgQIECAAAECBFoIKL4tYrYkAQIECBAgQICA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OfP59M26576ovLK9h/do/vOpUc7/fMJ7V+T1npdvPwtke5+fp/Ppp4BffH+K+EyAAAECBAgQIFBSQPEtGaulCBAgQIAAAQIEfgoovj9FfCZAgAABAgQIECgpoPiWjNVSBAgQIECAAAECPwUU358iPhMgQIAAAQIECJQUUHxLxmopAgQIECBAgACBnwKK708RnwkQIECAAAECBEoKKL4lY7UUAQIECBAgQIDATwHF96eIzwQIECBAgAABAiUFFN+SsVqKAAECBAgQIEDgp4Di+1PEZwIECBAgQIAAgZICim/JWC1FgAABAgQIECDwU0Dx/SniMwECBAgQIECAQEkBxbdkrJYiQIAAAQIECBD4KaD4/hTxmQABAgQIECBAoKSA4lsyVksRIECAAAECBAj8FFB8f4r4TIAAAQIECBAgUFLgUXKrhEtd15VwqnojVXUeY4SEFeWTbZ4QnMIPico9iqjq+5PNOVteUfNUdY7y8Zy5gF985z6uEiBAgAABAgQIFBFQfIsEaQ0CBAgQIECAAIG5gOI793GVAAECBAgQIECgiIDiWyRIaxAgQIAAAQIECMwFFN+5j6sECBAgQIAAAQJFBBTfIkFagwABAgQIECBAYC6g+M59XCVAgAABAgQIECgioPgWCdIaBAgQIECAAAECcwHFd+7jKgECBAgQIECAQBEBxbdIkNYgQIAAAQIECBCYCyi+cx9XCRAgQIAAAQIEiggovkWCtAYBAgQIECBAgMBcQPGd+7hKgAABAgQIECBQREDxLRKkNQgQIECAAAECBOYCiu/cx1UCBAgQIECAAIEiAopvkSCtQYAAAQIECBAgMBdQfOc+rhIgQIAAAQIECBQReBTZI/0aY4z0MxowXuC6rviHJnhitr2i/n1F7RX1nKi9ol6ZqHmq+lR1jtrLcwhkEPCLb4YUzECAAAECBAgQILBcQPFdTuwAAgQIECBAgACBDAKKb4YUzECAAAECBAgQILBcQPFdTuwAAgQIECBAgACBDAKKb4YUzECAAAECBAgQILBcQPFdTuwAAgQIECBAgACBDAKKb4YUzECAAAECBAgQILBcQPFdTuwAAgQIECBAgACBDAKKb4YUzECAAAECBAgQILBcQPFdTuwAAgQIECBAgACBDAKKb4YUzECAAAECBAgQILBcQPFdTuwAAgQIECBAgACBDAKKb4YUzECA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AgQIECCwXEDxXU7sAAIECBAgQIAAgQwCim+GFMxAgAABAgQIECCwXEDxXU7sAAIECBAgQIAAgQwCim+GFMxAgAABAgQIECCwXEDxXU7sAAIECBAgQIAAgQwCim+GFMxAgAABAgQIECCwXEDxXU7sAAIECBAgQIAAgQwCim+GFMxAgAABAgQIECCwXEDxXU7sAAIECBAgQIAAgQwCim+GFMxAgAABAgQIECCwXEDxXU7sAAIECBAgQIAAgQwCim+GFMxAgAABAgQIECCwXEDxXU7sAAIECBAgQIAAgQwCim+GFMxAgAABAgQIECCwXEDxXU7sAAIECBAgQIAAgQwCim+GFMxAgAABAgQIECCwXEDxXU7sAAIECBAgQIAAgQwCim+GFMxAgAABAgQIECCwXEDxXU7sAAIECBAgQIAAgQwCim+GFMxAgAABAgQIECCwXEDxXU7sAAIECBAgQIAAgQwCim+GFMxAgAABAgQIECCwXEDxXU7sAAIECBAgQIAAgQwCim+GFMxAgAABAgQIECCwXEDxXU7sAAIECBAgQIAAgQwCim+GFMxAgAABAgQIECCwXEDxXU7sAAIECBAgQIAAgQwCim+GFMxAgAABAgQIECCwXEDxXU7sAAIECBAgQIAAgQwCim+GFMxAgAABAgQIECCwXEDxXU7sAAIECBAgQIAAgQwCim+GFMxAgAABAgQIECCwXEDxXU7sAAIECBAgQIAAgQwCim+GFMxAgAABAgQIECCwXEDxXU7sAAIECBAgQIAAgQwCim+GFMxAgAABAgQIECCwXEDxXU7sAAIECBAgQIAAgQwCim+GFMxAgAABAgQIECCwXEDxXU7sAAIECBAgQIAAgQwCim+GFMxAgAABAgQIECCwXEDxXU7sAAIECBAgQIAAgQwCim+GFMxAgAABAgQIECCwXEDxXU7sAAIECBAgQIAAgQwCim+GFMxAgAABAgQIECCwXEDxXU7sAAIECBAgQIAAgQwCim+GFMxAgAABAgQIECCwXEDxXU7sAAIECBAgQIAAgQwCim+GFMxAgAABAgQIECCwXEDxXU7sAAIECBAgQIAAgQwCim+GFMxAgAABAgQIECCwXEDxXU7sAAIECBAgQIAAgQwCim+GFMxAgAABAgQIECCwXEDxXU7sAAIECBAgQIAAgQwC/wLheESGeW5diAAAAABJRU5ErkJggg=="></div>
+                <div class="qr-label">指向公开仓库，无跟踪跳转</div>
+              </div>
+            </div>
+            <pre><code>git clone https://github.com/beforeold/claude-styled.git
+cd claude-styled
+make install
+open "$HOME/Applications/Claude Styled.app"</code></pre>
+            <p class="muted">要求：macOS 13 或更高版本，并已将官方 Claude Desktop 安装在 <code>/Applications/Claude.app</code>。源码版本为 <a href="https://github.com/beforeold/claude-styled/releases/tag/v1.2.0">v1.2.0</a>。</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="safety">
+        <div class="section-grid">
+          <div class="section-no">06 / 边界</div>
+          <div class="section-body">
+            <h2>低风险不等于零风险</h2>
+            <div class="risk">
+              <div><h3>当前代码做了什么</h3><p>没有后台脚本、额外权限、遥测或主动网络请求。<code>weather.js</code> 只创建视觉元素，不读取或上传聊天内容。</p></div>
+              <div><h3>仍然需要知道什么</h3><p>内容脚本技术上运行在已登录页面中；项目依赖未公开启动入口，Claude 更新后可能失效。</p></div>
+            </div>
+            <p>这不是 Anthropic 官方支持的扩展机制。当前代码不涉及账号操作，但无法代替使用者判断兼容性和服务条款风险，也不承诺绝对不存在账号风险。</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="demo">
+        <div class="section-grid">
+          <div class="section-no">07 / 演示</div>
+          <div class="section-body">
+            <h2>下午分享，控制在 6～8 分钟</h2>
+            <ol class="demo-list">
+              <li><div><strong>30 秒讲起点</strong><span>从 Codex 皮肤讨论，讲到 Claude 的长文本阅读。</span></div></li>
+              <li><div><strong>2 分钟看对比</strong><span>用同一段脱敏文字展示字号、行距、宽度和背景。</span></div></li>
+              <li><div><strong>1 分钟讲转折</strong><span>解释“参数存在但实际没生效”的误判。</span></div></li>
+              <li><div><strong>1 分钟看重启</strong><span>完全退出，再从 Claude Styled 启动。</span></div></li>
+              <li><div><strong>1 分钟看氛围</strong><span>展示雨雪视觉和“减少动态效果”。</span></div></li>
+              <li><div><strong>1 分钟讲开源</strong><span>展示二维码，让有需要的人现场查看源码。</span></div></li>
+            </ol>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <strong>真正有价值的不只是这套皮肤，而是把“看着不太舒服”，变成一个可验证、可持续使用，也可以公开分享的小工具。</strong>
+      <p>本文依据本次真实会话与 Claude Styled 1.2.0 公开源码整理；界面素材均为脱敏重建。</p>
+    </footer>
+  </div>
+</body>
+</html>
